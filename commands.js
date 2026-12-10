@@ -8,7 +8,7 @@
 const PEOPLE = {
   "jill page":     { name: "Jill Page",     title: "Owner",           phone: "303-770-2842" },
   "michael page":  { name: "Michael Page",  title: "Owner",           phone: "303-770-2842" },
-  "bryan gavin":   { name: "Bryan Gavin",   title: "Project Manager", phone: "303-770-2842" },
+  "bryan garvin":   { name: "Bryan Garvin",   title: "Project Manager", phone: "303-770-2842" },
   "tom morris":    { name: "Tom Morris",    title: "Vice President",  phone: "303-770-2842" },
   "scott dolezal": { name: "Scott Dolezal", title: "Project Manager", phone: "303-770-2842" },
   "john bredehoeft":      { name: "John Bredehoeft", title: "Senior Technician", phone: "303-770-2842" },
@@ -22,6 +22,7 @@ const FALLBACK = { name: "Page Specialty Company", title: "", phone: "303-770-28
 const COMPANY = "Page Specialty Company";
 const SHARED_EMAIL = "office@pagespecialty.com";
 const WEBSITE = "www.pagespecialty.com";
+const ADDRESS = "7073 Winter Ridge PL, Castle Rock, CO 80108";
 
 function buildSignature(p) {
   const titleLine = p.title ? `<div style="color:#555;">${p.title}</div>` : "";
@@ -30,6 +31,7 @@ function buildSignature(p) {
   <div style="font-weight:bold;">${p.name}</div>
   ${titleLine}
   <div>${COMPANY} &nbsp;|&nbsp; ${p.phone}</div>
+  <div>${ADDRESS}</div>
   <div><a href="mailto:${SHARED_EMAIL}">${SHARED_EMAIL}</a></div>
   <div><a href="https://${WEBSITE}">${WEBSITE}</a></div>
 </div>`;

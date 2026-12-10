@@ -1,0 +1,52 @@
+/* PSC Auto Signature
+ * Runs when a new message, reply or forward is opened for compose.
+ * Looks up the signed-in user's display name and inserts their signature,
+ * even when the From address is the shared mailbox (office@pagespecialty.com).
+ */
+
+// Keys must match each person's display name in Microsoft 365 exactly (case-insensitive).
+const PEOPLE = {
+  "jill page":     { name: "Jill Page",     title: "Owner",           phone: "303-770-2842" },
+  "michael page":  { name: "Michael Page",  title: "Owner",           phone: "303-770-2842" },
+  "bryan gavin":   { name: "Bryan Gavin",   title: "Project Manager", phone: "303-770-2842" },
+  "tom morris":    { name: "Tom Morris",    title: "Vice President",  phone: "303-770-2842" },
+  "scott dolezal": { name: "Scott Dolezal", title: "Project Manager", phone: "303-770-2842" },
+  "john bredehoeft":      { name: "John Bredehoeft", title: "Senior Technician", phone: "303-770-2842" },
+  "john f. bredehoeft":   { name: "John Bredehoeft", title: "Senior Technician", phone: "303-770-2842" },
+  "john f bredehoeft":    { name: "John Bredehoeft", title: "Senior Technician", phone: "303-770-2842" }
+};
+
+// Used if the signed-in user isn't in the list above.
+const FALLBACK = { name: "Page Specialty Company", title: "", phone: "303-770-2842" };
+
+const COMPANY = "Page Specialty Company";
+const SHARED_EMAIL = "office@pagespecialty.com";
+const WEBSITE = "www.pagespecialty.com";
+
+function buildSignature(p) {
+  const titleLine = p.title ? `<div style="color:#555;">${p.title}</div>` : "";
+  return `
+<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#222;">
+  <div style="font-weight:bold;">${p.name}</div>
+  ${titleLine}
+  <div>${COMPANY} &nbsp;|&nbsp; ${p.phone}</div>
+  <div><a href="mailto:${SHARED_EMAIL}">${SHARED_EMAIL}</a></div>
+  <div><a href="https://${WEBSITE}">${WEBSITE}</a></div>
+</div>`;
+}
+
+function onNewMessageCompose(event) {
+  try {
+    const displayName = (Office.context.mailbox.userProfile.displayName || "").trim().toLowerCase();
+    const person = PEOPLE[displayName] || FALLBACK;
+    Office.context.mailbox.item.body.setSignatureAsync(
+      buildSignature(person),
+      { coercionType: Office.CoercionType.Html },
+      function () { event.completed(); }
+    );
+  } catch (e) {
+    event.completed();
+  }
+}
+
+Office.actions.associate("onNewMessageCompose", onNewMessageCompose);

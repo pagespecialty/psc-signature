@@ -9,7 +9,7 @@ const PEOPLE = {
   "jill page":     { name: "Jill Page",     title: "Owner",           phone: "303-770-2842" },
   "michael page":  { name: "Michael Page",  title: "Owner",           phone: "303-770-2842" },
   "bryan garvin":   { name: "Bryan Garvin",   title: "Project Manager", phone: "303-770-2842" },
-  "tom morris":    { name: "Tom Morris",    title: "Vice President",  phone: "303-770-2842" },
+  "tom morris":    { name: "Tom Morris",    title: "Vice President",  phone: "303-770-2842", cell: "303-475-3056", email: "tom.morris@pagespecialty.com" },
   "scott dolezal": { name: "Scott Dolezal", title: "Project Manager", phone: "303-770-2842" },
   "john bredehoeft":      { name: "John Bredehoeft", title: "Senior Technician", phone: "303-770-2842" },
   "john f. bredehoeft":   { name: "John Bredehoeft", title: "Senior Technician", phone: "303-770-2842" },
@@ -26,13 +26,17 @@ const ADDRESS = "7073 Winter Ridge PL, Castle Rock, CO 80108";
 
 function buildSignature(p) {
   const titleLine = p.title ? `<div style="color:#555;">${p.title}</div>` : "";
+  // Optional per-person extras: cell number, and a personal email shown instead of the shared one.
+  const cellLine = p.cell ? `<div>Cell: ${p.cell}</div>` : "";
+  const emailAddr = p.email || SHARED_EMAIL;
   return `
-<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#222;">
+<div style="font-family:Calibri,Arial,sans-serif;font-size:13pt;color:#222;">
   <div style="font-weight:bold;">${p.name}</div>
   ${titleLine}
   <div>${COMPANY} &nbsp;|&nbsp; ${p.phone}</div>
+  ${cellLine}
   <div>${ADDRESS}</div>
-  <div><a href="mailto:${SHARED_EMAIL}">${SHARED_EMAIL}</a></div>
+  <div><a href="mailto:${emailAddr}">${emailAddr}</a></div>
   <div><a href="https://${WEBSITE}">${WEBSITE}</a></div>
 </div>`;
 }

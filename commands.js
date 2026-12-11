@@ -87,6 +87,12 @@ function registerHandlers() {
 }
 
 console.log("PSC commands.js loaded");
+
+// Outlook only wires up event dispatch once the page calls Office.onReady().
+Office.onReady(function (info) {
+  console.log("PSC Office ready: " + (info && info.host));
+});
+
 try {
   registerHandlers();
 } catch (e) {

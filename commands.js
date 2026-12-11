@@ -51,7 +51,7 @@ function debugNote(msg) {
   } catch (e) {}
 }
 
-function onNewMessageCompose(event) {
+function applySignature(event) {
   try {
     const displayName = (Office.context.mailbox.userProfile.displayName || "").trim();
     const person = PEOPLE[displayName.toLowerCase()];
@@ -74,4 +74,5 @@ function onNewMessageCompose(event) {
   }
 }
 
-Office.actions.associate("onNewMessageCompose", onNewMessageCompose);
+Office.actions.associate("onNewMessageCompose", applySignature);
+Office.actions.associate("insertSignature", applySignature);

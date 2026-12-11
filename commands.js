@@ -52,6 +52,8 @@ function debugNote(msg) {
 }
 
 function applySignature(event) {
+  console.log("PSC handler started");
+  debugNote("PSC handler started");
   try {
     const displayName = (Office.context.mailbox.userProfile.displayName || "").trim();
     const person = PEOPLE[displayName.toLowerCase()];
@@ -74,5 +76,20 @@ function applySignature(event) {
   }
 }
 
-Office.actions.associate("onNewMessageCompose", applySignature);
-Office.actions.associate("insertSignature", applySignature);
+// Also expose the handlers globally (some Outlook clients look them up by name).
+globalThis.onNewMessageCompose = applySignature;
+globalThis.insertSignature = applySignature;
+
+function registerHandlers() {
+  Office.actions.associate("onNewMessageCompose", applySignature);
+  Office.actions.associate("insertSignature", applySignature);
+  console.log("PSC handlers registered");
+}
+
+console.log("PSC commands.js loaded");
+try {
+  registerHandlers();
+} catch (e) {
+  console.log("PSC register failed, retrying after Office.onReady: " + e.message);
+  Office.onReady(function () { registerHandlers(); });
+}

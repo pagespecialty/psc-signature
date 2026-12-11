@@ -37,16 +37,39 @@ function buildSignature(p) {
 </div>`;
 }
 
+// Temporary debugging: shows a bar at the top of the message window. Set to false when done.
+const DEBUG = true;
+
+function debugNote(msg) {
+  if (!DEBUG) return;
+  try {
+    Office.context.mailbox.item.notificationMessages.addAsync(
+      "pscsig",
+      { type: "errorMessage", message: msg },
+      function () {}
+    );
+  } catch (e) {}
+}
+
 function onNewMessageCompose(event) {
   try {
-    const displayName = (Office.context.mailbox.userProfile.displayName || "").trim().toLowerCase();
-    const person = PEOPLE[displayName] || FALLBACK;
+    const displayName = (Office.context.mailbox.userProfile.displayName || "").trim();
+    const person = PEOPLE[displayName.toLowerCase()];
+    const chosen = person || FALLBACK;
     Office.context.mailbox.item.body.setSignatureAsync(
-      buildSignature(person),
+      buildSignature(chosen),
       { coercionType: Office.CoercionType.Html },
-      function () { event.completed(); }
+      function (result) {
+        if (result.status === Office.AsyncResultStatus.Succeeded) {
+          debugNote("PSC signature OK for '" + displayName + "' (" + (person ? "matched" : "fallback") + ")");
+        } else {
+          debugNote("PSC signature FAILED: " + (result.error ? result.error.message : "unknown"));
+        }
+        event.completed();
+      }
     );
   } catch (e) {
+    debugNote("PSC signature ERROR: " + e.message);
     event.completed();
   }
 }

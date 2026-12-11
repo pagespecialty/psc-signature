@@ -38,7 +38,7 @@ function buildSignature(p) {
 }
 
 // Temporary debugging: shows a bar at the top of the message window. Set to false when done.
-const DEBUG = true;
+const DEBUG = false;
 
 function debugNote(msg) {
   if (!DEBUG) return;

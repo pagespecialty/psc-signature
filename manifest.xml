@@ -6,7 +6,7 @@
   xsi:type="MailApp">
 
   <Id>28e96579-b6f9-4431-90e4-5aae8359cb0b</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.0.1.0</Version>
   <ProviderName>Page Specialty Company</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="PSC Auto Signature"/>
